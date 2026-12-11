@@ -32,7 +32,14 @@ namespace RuneFleet.Services
         // so loading must refill it instead of replacing it (replacing it loses running PIDs).
         public List<Account> Accounts { get; } = new();
 
-        public string FilePath { get; private set; } = Path.GetFullPath("accounts.csv");
+        public string FilePath { get; private set; }
+
+        public AccountManager(bool useExecutableDirectory = false)
+        {
+            FilePath = useExecutableDirectory
+                ? Path.Combine(AppContext.BaseDirectory, "accounts.csv")
+                : Path.GetFullPath("accounts.csv");
+        }
 
         // Set when Import changed accounts that aren't saved yet.
         public bool HasUnsavedChanges { get; private set; }

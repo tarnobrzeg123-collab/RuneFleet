@@ -7,7 +7,7 @@ namespace RuneFleet
 {
     public partial class MainForm : Form
     {
-        private readonly AccountManager accountManager = new();
+        private readonly AccountManager accountManager;
         // Service handling client processes and thumbnails
         private ClientProcessService clientService;
         // Keybinds
@@ -35,13 +35,16 @@ namespace RuneFleet
         private int importRun;
 
 
-        public MainForm()
+        public MainForm() : this(null) { }
+
+        internal MainForm(ControlRequest? startupRequest)
         {
+            accountManager = new AccountManager(useExecutableDirectory: startupRequest != null);
             InitializeComponent();
             // Load and show information from CSV file
             try
             {
-                if (!accountManager.Load("accounts.csv"))
+                if (!accountManager.Load(accountManager.FilePath))
                 {
                     MessageBox.Show("Couldn't find accounts.csv, so an empty one was created next to RuneFleet.\r\n" +
                                     "Use Import for Jagex accounts, or Add Account for the others.",
@@ -91,7 +94,7 @@ namespace RuneFleet
 
             controlApi = new LocalControlApi(accountManager.Accounts, GetRunningAccount, pendingLaunches.Contains,
                 RequestAccountLaunch, RequestGroupLaunch, launchLifetime.Token);
-            localControl = ConfigureLocalControl();
+            localControl = ConfigureLocalControl(startupRequest);
 
             flowPanelProcesses.Scroll += flowPanelProcesses_Scroll;
             flowPanelProcesses.Resize += flowPanelProcesses_Resize;

@@ -17,7 +17,7 @@ namespace RuneFleet
         private bool closingLocalControl;
         private Task? localControlShutdown;
 
-        private LocalControlHost ConfigureLocalControl()
+        private LocalControlHost ConfigureLocalControl(ControlRequest? startupRequest)
         {
             var host = new LocalControlHost(LocalControlHost.SettingPath, () => new LocalControlPipe(LocalControlPipe.Name,
                 (request, token) => InvokeAsync(() =>
@@ -56,6 +56,9 @@ namespace RuneFleet
                     if (!closingLocalControl)
                         ShowLocalControlError(ex);
                 }
+
+                if (startupRequest != null && !closingLocalControl)
+                    ShowLaunchError(controlApi.Handle(startupRequest));
             };
             return host;
         }

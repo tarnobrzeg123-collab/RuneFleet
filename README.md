@@ -64,6 +64,14 @@ Errors use `{"ok":false,"error":"..."}`. The API tries an exact, case-sensitive 
 
 Use `listRunning` to confirm that an accepted launch produced a live client. Launching an account that already has a live tracked client returns `already running`. Group launches skip accounts that are running or already being launched, and return `nothing to launch` if no eligible accounts remain. A missing client executable causes the launch request to fail.
 
+### Command-line launching
+
+Use `RuneFleet.exe --launch "My Character"` or `RuneFleet.exe --launch-group "My Group"`. Both use the API's name matching rules.
+
+If RuneFleet is open, the CLI forwards the command to its local control pipe. Enable local control in that window first. The CLI allows up to six seconds for the exchange and accepts responses up to 1 MiB.
+
+If RuneFleet is closed, the command opens a new window, loads `accounts.csv` beside `RuneFleet.exe`, and invokes the launcher even if local control is disabled. Starting RuneFleet without CLI flags continues to load `accounts.csv` from the working directory. Command errors appear in a dialog.
+
 ## Disclaimer
 RuneFleet is an unofficial third-party project and is not in any way affiliated with any of the games or companies it interacts with. Said games and companies are not responsible for any problems with RuneFleet nor any damage caused by using RuneFleet.
 

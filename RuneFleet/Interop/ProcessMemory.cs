@@ -10,6 +10,7 @@ namespace RuneFleet.Interop
     public enum ProcessAccessFlags : uint
     {
         QueryInformation = 0x0400,
+        QueryLimitedInformation = 0x1000,
         VirtualMemoryRead = 0x0010
     }
 
